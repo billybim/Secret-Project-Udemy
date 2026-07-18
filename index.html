@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lisper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="styles/main.css">
+</head>
+<body>
+    
+    <h1>What's your secret?</h1>
+    
+    <div class="card">
+        <!-- Element teks rahasia akan diisi oleh JavaScript -->
+        <p id="secret-text">Memuat rahasia...</p>
+    </div>
+    
+    <!-- Element user akan diisi oleh JavaScript -->
+    <p class="user" id="user-text">Memuat user...</p>
+
+    <script>
+        // 1. Array data lokal dipindah ke sini (Sisi Browser)
+        const rahasia = [
+            {name: 'Zein', msg: 'Saya pernah mencuri mangga milik pak sholeh'},
+            {name: 'Abdi', msg: 'Masih menyimpan foto mantan'},
+            {name: 'Godel', msg: 'Jual beras buat main PS'},
+            {name: 'Argo', msg: 'Makan gorengan 5 bayarnya 3'},
+            {name: 'Faiz', msg: 'Bolos sekolah buat main warnet'},
+            {name: 'Yoga', msg: 'BAB di jalur pendakian'},
+            {name: 'Albert', msg: 'Makan babi di kolong meja'}
+        ];
+
+        // 2. Logika acak dijalankan langsung di browser user
+        const randomSecret = Math.floor(Math.random() * rahasia.length);
+        const selectedData = rahasia[randomSecret];
+
+        // 3. Masukkan datanya ke dalam HTML
+        document.getElementById('secret-text').innerText = selectedData.msg;
+        document.getElementById('user-text').innerText = selectedData.name;
+    </script>
+</body>
+</html>
